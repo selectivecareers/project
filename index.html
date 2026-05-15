@@ -1,9 +1,169 @@
-// script.js
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Contact Form</title>
+
+  <style>
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:Arial, sans-serif;
+      background:#f5f5f5;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .form-box{
+      background:#fff;
+      width:350px;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      box-sizing:border-box;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      margin-top:15px;
+      background:green;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:darkgreen;
+    }
+
+    .success-box{
+      display:none;
+      text-align:center;
+    }
+
+    .success-box h1{
+      color:green;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+  <!-- FORM -->
+  <div id="form-section">
+
+    <h2>Send Enquiry</h2>
+
+    <form
+      name="enquiry-form"
+      method="POST"
+      data-netlify="true"
+      netlify
+      id="enquiryForm"
+    >
+
+      <!-- REQUIRED FOR NETLIFY -->
+      <input type="hidden" name="form-name" value="enquiry-form">
+
+      <!-- EMAIL -->
+      <input type="hidden" name="to" value="prakashsurya143172@gmail.com">
+
+      <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        required
+      >
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Your Email"
+        required
+      >
+
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Phone Number"
+        required
+      >
+
+      <textarea
+        name="message"
+        rows="5"
+        placeholder="Your Message"
+        required
+      ></textarea>
+
+      <button type="submit">
+        Send Enquiry
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-box" id="successBox">
+
+    <h1>Thank You!</h1>
+
+    <p>
+      Your enquiry has been submitted successfully.
+    </p>
+
+    <p>
+      We will contact you soon.
+    </p>
+
+  </div>
+
+</div>
+
+<script>
 
 const form = document.getElementById("enquiryForm");
 
 form.addEventListener("submit", function () {
 
-    alert(SUCCESS_MESSAGE);
+    setTimeout(() => {
+
+        document.getElementById("form-section").style.display = "none";
+
+        document.getElementById("successBox").style.display = "block";
+
+    }, 500);
 
 });
+
+</script>
+
+</body>
+</html>
